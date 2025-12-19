@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real-Time Collaborative Editor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.js"></script>
+</head>
+<body>
+
+<h2>Real-Time Collaboration Tool</h2>
+<p>Multiple users can type together</p>
+
+<textarea id="editor" rows="15" cols="80"></textarea>
+
+<script>
+    var socket = io();
+
+    var editor = document.getElementById("editor");
+
+    editor.addEventListener("input", function () {
+        socket.emit("text_update", editor.value);
+    });
+
+    socket.on("text_response", function (data) {
+        editor.value = data;
+    });
+</script>
+
+</body>
+</html>
